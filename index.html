@@ -804,8 +804,6 @@
             </div>
           </div>
 
-          <div class="fld" data-req="text"><label for="f-details">Tell us in a few sentences what you'd like done <i>*</i></label><textarea id="f-details" name="details" placeholder="e.g. Replace our old cracked driveway, about 60 m², and add a path to the front door."></textarea><span class="emsg">A quick description helps us prepare for your visit</span></div>
-
           <!-- hidden tracking fields -->
           <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="utm_id"><input type="hidden" name="fbclid"><input type="hidden" name="page_url">
           <!-- honeypot -->
@@ -1045,7 +1043,6 @@ if(SETTINGS.metaPixelId){
       project_type:chipVals('project').join(', '),
       finish:chipVals('finish').join(', '),
       timeframe:chipVals('timeframe').join(', '),
-      details:form.elements.details.value.trim(),
       source:'Limitless Paving offer page'
     };
     keys.concat(['page_url']).forEach(function(k){data[k]=form.elements[k].value;});
