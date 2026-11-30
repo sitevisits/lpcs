@@ -257,6 +257,15 @@
   .fine{margin-top:22px;font-size:13.5px;color:var(--grey);border:1px dashed rgba(254,81,4,.45);background:rgba(254,81,4,.06);border-radius:14px;padding:14px 16px}
   .fine b{color:var(--ink)}
 
+  /* INCLUDED */
+  .stack{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .sitem{display:flex;gap:14px;align-items:flex-start;background:var(--bg-card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+  .sitem .cmark{background:var(--orange)}
+  .sitem .cmark svg{stroke:#fff}
+  .sitem b{display:block;font-family:var(--display);font-weight:800;font-size:17px;color:var(--ink);line-height:1.25}
+  .sitem p{font-size:14.5px;color:var(--ink-soft);margin-top:4px}
+  .stack-sum{margin-top:26px;text-align:center;font-size:16.5px;color:var(--ink-soft);max-width:58ch;margin-left:auto;margin-right:auto}
+
   /* IMAGINE */
   .imagine{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
   .imagine h2{font-size:clamp(30px,4.2vw,48px);margin-top:14px}
@@ -369,6 +378,7 @@
     .imagine-photo{aspect-ratio:4/3;order:-1}
     .tiers,.steps{grid-template-columns:1fr;max-width:540px;margin-left:auto;margin-right:auto}
     .tiers{gap:26px}
+    .sitem{padding:16px}
     .mbar{display:flex}
   }
   @media(max-width:600px){
@@ -679,6 +689,56 @@
     <p class="fine reveal"><b>A guide only, not a fixed quote.</b> Starting prices include supply and installation, plus excavation and a crushed rock base ($1,950) and minimum site preparation ($750) on every job. White-based exposed costs more and is confirmed at the site visit. Drainage, slope and access are assessed on site and are not included in these prices. Your final fixed price is confirmed in writing at your design consult.</p>
     <div class="cta-unit center reveal">
       <a href="#offer" class="btn btn-primary" data-track="cta_pricing">Get my fixed written quote <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="rating"><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19v-6.1h2.05l.31-2.38H13.4V9c0-.69.19-1.16 1.18-1.16h1.26V5.7a17 17 0 0 0-1.84-.1c-1.82 0-3.07 1.11-3.07 3.16v1.76H8.87v2.38h2.06V19z"/></svg><span class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><span><b>5.0 rated</b> on Facebook · 2,000+ jobs completed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT'S INCLUDED ============ -->
+<section class="bg-2" id="included">
+  <div class="wrap">
+    <div class="head center reveal">
+      <p class="eyebrow">In the price</p>
+      <h2>What's included in every <span class="o">Limitless driveway</span></h2>
+      <p class="sub">The starting prices above already cover the work that goes into the slab. Here's what that looks like at your place.</p>
+    </div>
+    <div class="stack">
+      <div class="sitem reveal">
+        <span class="cmark"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><b>Free on-site measure and quote</b><p>We come to you, measure up and walk through finishes. You get a fixed written quote on the day, with no obligation to go ahead.</p></div>
+      </div>
+      <div class="sitem reveal d1">
+        <span class="cmark"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><b>Excavation and crushed rock base</b><p>Included on every job, so the driveway sits on a properly compacted base.</p></div>
+      </div>
+      <div class="sitem reveal d2">
+        <span class="cmark"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><b>Site preparation</b><p>Minimum site preparation is in the starting price, so the ground is ready before we pour.</p></div>
+      </div>
+      <div class="sitem reveal">
+        <span class="cmark"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><b>Your chosen concrete finish</b><p>We supply and install plain, coloured, exposed aggregate, or stamped / stencil.</p></div>
+      </div>
+      <div class="sitem reveal d1">
+        <span class="cmark"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><b>32 MPa concrete as standard</b><p>Around 28% stronger than the 25 MPa mix most driveways get, at no extra cost.</p></div>
+      </div>
+      <div class="sitem reveal d2">
+        <span class="cmark"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><b>Reinforcement and control joints</b><p>The right reinforcement, with control joints cut where they should be.</p></div>
+      </div>
+      <div class="sitem reveal">
+        <span class="cmark"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><b>Our own crew, start to finish</b><p>The same team handles prep, pour, finish and clean up. You deal directly with the people doing the work.</p></div>
+      </div>
+      <div class="sitem reveal d1">
+        <span class="cmark"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><b>Kept posted the whole way</b><p>We keep you informed from the consult through to the finished driveway.</p></div>
+      </div>
+    </div>
+    <p class="stack-sum reveal">That's what sits inside the starting prices. Drainage, slope and access are checked at the site visit, then confirmed in your written quote.</p>
+    <div class="cta-unit center reveal">
+      <a href="#offer" class="btn btn-primary" data-track="cta_included">Get my fixed written quote <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <div class="rating"><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19v-6.1h2.05l.31-2.38H13.4V9c0-.69.19-1.16 1.18-1.16h1.26V5.7a17 17 0 0 0-1.84-.1c-1.82 0-3.07 1.11-3.07 3.16v1.76H8.87v2.38h2.06V19z"/></svg><span class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><span><b>5.0 rated</b> on Facebook · 2,000+ jobs completed</span></div>
     </div>
   </div>
