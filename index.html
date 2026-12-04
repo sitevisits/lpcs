@@ -304,6 +304,14 @@
   .form-card{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:24px;padding:32px 30px;box-shadow:var(--shadow);position:relative}
   .form-card h3{font-size:22px}
   .form-card .fsub{font-size:14px;color:var(--grey);margin-top:6px;margin-bottom:22px}
+  .fstep{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-bright);margin:-6px 0 8px}
+  .fprog{height:4px;border-radius:99px;background:rgba(255,255,255,.08);margin:0 0 18px;overflow:hidden}
+  .fprog span{display:block;height:100%;width:50%;background:var(--orange);border-radius:99px;transition:width .25s ease}
+  .fprog.s2 span{width:100%}
+  .fpanel[hidden]{display:none}
+  .factions{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+  .factions button{background:none;border:0;padding:8px 0;font-family:var(--body);font-size:14px;font-weight:600;color:var(--grey);cursor:pointer}
+  .factions button:hover{color:#fff}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .fld{margin-bottom:16px}
   .fld label,.fld .lab{display:block;font-family:var(--display);font-weight:700;font-size:14px;color:var(--ink);margin-bottom:8px}
@@ -823,7 +831,10 @@
         <form id="leadForm" novalidate>
           <h3>Book your free design consult</h3>
           <p class="fsub">Takes 30 seconds. We'll call to lock in a time that suits you.</p>
+          <p class="fstep" id="formStep">Step 1 of 2</p>
+          <div class="fprog" id="formProg" aria-hidden="true"><span></span></div>
 
+          <div class="fpanel" id="formStep1">
           <div class="row2">
             <div class="fld" data-req="text"><label for="f-name">Name <i>*</i></label><input id="f-name" name="name" autocomplete="name" placeholder="Your name"><span class="emsg">Please enter your name</span></div>
             <div class="fld" data-req="phone"><label for="f-phone">Phone <i>*</i></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx"><span class="emsg">Please enter a valid phone number</span></div>
@@ -832,7 +843,10 @@
             <div class="fld" data-req="email"><label for="f-email">Email <i>*</i></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@email.com"><span class="emsg">Please enter a valid email</span></div>
             <div class="fld" data-req="postcode"><label for="f-postcode">Postcode <i>*</i></label><input id="f-postcode" name="postcode" autocomplete="postal-code" inputmode="numeric" maxlength="4" placeholder="e.g. 3930"><span class="emsg">Please enter a 4-digit postcode</span></div>
           </div>
+          <button type="button" class="btn btn-primary submit" id="formNext">Next</button>
+          </div>
 
+          <div class="fpanel" id="formStep2" hidden>
           <div class="fld" data-req="chips" data-group="project">
             <span class="lab" id="lab-project">What are you looking to get done? <i>*</i></span>
             <div class="chips" role="group" aria-labelledby="lab-project">
@@ -867,13 +881,18 @@
               <button type="button" class="chip" aria-pressed="false" data-v="Not sure, just exploring options">Not sure, just exploring options</button>
             </div>
           </div>
+          <button type="submit" class="btn btn-primary submit" id="formSend">Book my free design consult</button>
+          <div class="factions">
+            <button type="button" id="formBack">Back</button>
+            <button type="button" id="formSkip">Skip</button>
+          </div>
+          </div>
 
           <!-- hidden tracking fields -->
           <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="utm_id"><input type="hidden" name="fbclid"><input type="hidden" name="page_url">
           <!-- honeypot -->
           <input type="text" name="company_website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
 
-          <button type="submit" class="btn btn-primary submit" data-track="form_submit">Book my free design consult</button>
           <p class="ferr" id="formErr">Something went wrong sending your details. Please try again in a moment.</p>
           <p class="fnote"><b>No obligation.</b> Your details stay with Limitless Paving. No spam, ever.</p>
         </form>
@@ -1087,14 +1106,27 @@ if(SETTINGS.metaPixelId){
   });
 
   /* Submit */
-  var card=document.getElementById('formCard'),btn=form.querySelector('.submit'),ferr=document.getElementById('formErr');
-  form.addEventListener('submit',function(e){
-    e.preventDefault();ferr.style.display='none';
-    if(form.elements.company_website.value)return;
-    var bad=null;
-    form.querySelectorAll('.fld[data-req]').forEach(function(f){var ok=valid(f);f.classList.toggle('err',!ok);if(!ok&&!bad)bad=f;});
-    if(bad){var i=bad.querySelector('input,textarea,.chip');bad.scrollIntoView({behavior:'smooth',block:'center'});if(i)setTimeout(function(){i.focus({preventScroll:true});},350);return;}
+  var card=document.getElementById('formCard'),ferr=document.getElementById('formErr');
+  var panel1=document.getElementById('formStep1'),panel2=document.getElementById('formStep2');
+  var nextBtn=document.getElementById('formNext'),sendBtn=document.getElementById('formSend');
+  var stepLabel=document.getElementById('formStep'),prog=document.getElementById('formProg');
+  var eventId=null,leadFired=false,step1Sent=false,sending=false;
 
+  function firstBad(scope){
+    var bad=null;
+    scope.querySelectorAll('.fld[data-req]').forEach(function(f){
+      var ok=valid(f);f.classList.toggle('err',!ok);if(!ok&&!bad)bad=f;
+    });
+    if(bad){var i=bad.querySelector('input,textarea,.chip');bad.scrollIntoView({behavior:'smooth',block:'center'});if(i)setTimeout(function(){i.focus({preventScroll:true});},350);}
+    return bad;
+  }
+  function showStep(n){
+    panel1.hidden=n!==1;panel2.hidden=n!==2;
+    stepLabel.textContent='Step '+n+' of 2';
+    prog.classList.toggle('s2',n===2);
+    ferr.style.display='none';
+  }
+  function leadBase(){
     var fullName=form.elements.name.value.trim().replace(/\s+/g,' ');
     var sp=fullName.indexOf(' ');
     var data={
@@ -1110,39 +1142,76 @@ if(SETTINGS.metaPixelId){
       source:'Limitless Paving offer page'
     };
     keys.concat(['page_url']).forEach(function(k){data[k]=form.elements[k].value;});
-
-    /* ---- Conversions API fields (used by the HighLevel Custom Webhook to Meta) ---- */
-    var eventId='lead_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);
+    if(!eventId)eventId='lead_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);
     data.event_id=eventId;
     data.event_time=String(Math.floor(Date.now()/1000));
     data.user_agent=navigator.userAgent;
     data.fbp=getCookie('_fbp');
     data.fbc=getCookie('_fbc')||buildFbc();
-
-    btn.disabled=true;btn.textContent='Sending...';
-    var done=function(){
-      card.classList.add('done');
-      if(window.fbq)window.fbq('track','Lead',{},{eventID:eventId});
-      if(window.dataLayer)window.dataLayer.push({event:'lead_submit'});
-      card.scrollIntoView({behavior:'smooth',block:'center'});
-      if(SETTINGS.thankYouUrl)setTimeout(function(){location.href=SETTINGS.thankYouUrl;},900);
-    };
-    var send=function(){
-      if(!SETTINGS.webhookUrl){setTimeout(done,500);return;}
-      /* sent as standard form data in no-cors mode so the browser never blocks it (HighLevel's webhook sends no CORS headers) */
-      fetch(SETTINGS.webhookUrl,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(data)})
-        .then(function(){done();})
-        .catch(function(){btn.disabled=false;btn.textContent='Book my free design consult';ferr.style.display='block';});
-    };
-    /* SHA-256 hashed, normalised contact details for Meta matching (Meta requires these hashed) */
-    hashAll({
+    data.step='';
+    return data;
+  }
+  function withHashes(data){
+    return hashAll({
       em:data.email.toLowerCase(),
       ph:normPhone(data.phone),
       fn:data.first_name.toLowerCase(),
       ln:data.last_name.toLowerCase(),
       zp:data.postcode.replace(/\s/g,''),
       country:'au'
-    }).then(function(h){for(var k in h)data[k]=h[k];send();}).catch(send);
+    }).then(function(h){for(var k in h)data[k]=h[k];return data;}).catch(function(){return data;});
+  }
+  function postLead(data){
+    if(!SETTINGS.webhookUrl)return new Promise(function(resolve){setTimeout(resolve,500);});
+    return fetch(SETTINGS.webhookUrl,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(data)});
+  }
+  function fireLeadOnce(){
+    if(leadFired)return;
+    leadFired=true;
+    if(window.fbq)window.fbq('track','Lead',{},{eventID:eventId});
+    if(window.dataLayer)window.dataLayer.push({event:'lead_submit'});
+  }
+  function showThanks(){
+    card.classList.add('done');
+    card.scrollIntoView({behavior:'smooth',block:'center'});
+    if(SETTINGS.thankYouUrl)setTimeout(function(){location.href=SETTINGS.thankYouUrl;},900);
+  }
+  function goNext(){
+    if(sending)return;
+    ferr.style.display='none';
+    if(form.elements.company_website.value)return;
+    if(firstBad(panel1))return;
+    if(step1Sent){showStep(2);return;}
+    sending=true;nextBtn.disabled=true;nextBtn.textContent='Sending...';
+    var data=leadBase();data.step='1';
+    withHashes(data).then(function(){return postLead(data);}).then(function(){
+      step1Sent=true;fireLeadOnce();sending=false;
+      nextBtn.disabled=false;nextBtn.textContent='Next';
+      showStep(2);
+    }).catch(function(){
+      sending=false;nextBtn.disabled=false;nextBtn.textContent='Next';ferr.style.display='block';
+    });
+  }
+  function goSend(skip){
+    if(sending)return;
+    ferr.style.display='none';
+    if(form.elements.company_website.value)return;
+    if(!skip&&firstBad(panel2))return;
+    sending=true;sendBtn.disabled=true;sendBtn.textContent='Sending...';
+    var data=leadBase();data.step='2';
+    withHashes(data).then(function(){return postLead(data);}).then(function(){
+      showThanks();
+    }).catch(function(){
+      sending=false;sendBtn.disabled=false;sendBtn.textContent='Book my free design consult';ferr.style.display='block';
+    });
+  }
+  nextBtn.addEventListener('click',goNext);
+  document.getElementById('formBack').addEventListener('click',function(){if(!sending)showStep(1);});
+  document.getElementById('formSkip').addEventListener('click',function(){goSend(true);});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(panel2.hidden)goNext();
+    else goSend(false);
   });
 })();
 </script>
